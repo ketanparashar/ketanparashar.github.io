@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tesla OAuth callback</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+    code, pre { background: #f4f4f5; padding: .2rem .4rem; border-radius: 4px; word-break: break-all; }
+    pre { padding: 1rem; }
+    .ok { color: #067d3d; }
+    .err { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Tesla OAuth callback</h1>
+  <div id="out">Reading URL…</div>
+  <script>
+    const p = new URLSearchParams(location.search);
+    const code = p.get("code");
+    const error = p.get("error");
+    const el = document.getElementById("out");
+    if (code) {
+      el.innerHTML = '<p class="ok"><strong>Auth OK.</strong> Copy this code and tell Grok Build “auth OK” (or paste the code there):</p><pre id="code"></pre><p>You can close this tab after copying.</p>';
+      document.getElementById("code").textContent = code;
+    } else {
+      el.innerHTML = '<p class="err"><strong>Auth failed.</strong></p><pre>' +
+        (error || "no code in URL") + "</pre><pre>" + location.href + "</pre>";
+    }
+  </script>
+</body>
+</html>
